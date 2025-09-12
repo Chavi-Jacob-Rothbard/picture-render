@@ -12,6 +12,12 @@ class Point:
                 Util.is_zero(self.y - self.y)
                 and Util.is_zero(self.z - self.z))
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f'{self.x}, {self.y}, {self.z}'
-    
+
+
+    def add(self, other: "Point") -> "Point":
+        return Point(self.x + other.x, self.y + other.y, self.z + other.z)
+
+    def subtract(self, other: "Point") -> "Point":
+        return Point(self.x - other.x, self.y - other.y, self.z - other.z)
