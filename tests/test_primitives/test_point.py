@@ -28,21 +28,27 @@ class TestPoint:
 
     def test_add_vector(self, p1: Point) -> None:
         v = Vector(1.0, -1.0, 2.0)
-        result = p1.add(v)
+        result = p1 + v
         assert isinstance(result, Point)
         assert result.x == 2.0
         assert result.y == 1.0
         assert result.z == 5.0
 
     def test_subtract_point(self, p1: Point, p2: Point) -> None:
-        v = p2.subtract(p1)
+        v = p2 - p1
         assert isinstance(v, Vector)
         assert v.x == 3.0
         assert v.y == 3.0
         assert v.z == 3.0
 
     def test_subtract_same_point_results_zero_vector(self, p1: Point) -> None:
-        v = p1.subtract(p1)
-        assert v.x == v.y == v.z == 0
+        with pytest.raises(ValueError):
+            p1 - p1
 
 
+    def test_to_vector(self, p1: Point) -> None:
+        vector = p1.to_vector()
+        assert type(vector) == Vector
+        assert vector.x == p1.x
+        assert vector.y == p1.y
+        assert vector.z == p1.z

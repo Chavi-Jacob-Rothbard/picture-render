@@ -25,3 +25,7 @@ class Point:
     def __sub__(self, other: "Point") -> "Vector":
         from geo_objects.primitives.vector import Vector
         return Vector(self.x - other.x, self.y - other.y, self.z - other.z)
+
+    def to_vector(self) -> "Vector":
+        from geo_objects.primitives.vector import Vector
+        return Vector(self.x, self.y, self.z)
