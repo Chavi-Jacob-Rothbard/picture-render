@@ -4,6 +4,10 @@ from geo_objects.primitives.point import Point
 
 
 class Vector(Point):
+    def __init__(self, x: float, y: float, z: float):
+        if x == y == z == 0:
+            raise ValueError("A vector can't be zero")
+        super().__init__(x, y, z)
 
     def dot_product(self, other: "Vector") -> float:
         return self.x * other.x + self.y * other.y + self.z * other.z
