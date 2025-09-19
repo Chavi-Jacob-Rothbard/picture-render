@@ -19,9 +19,9 @@ class Point:
         return f'{self.x}, {self.y}, {self.z}'
 
 
-    def add(self, other: "Vector") -> "Point":
+    def __add__(self, other: "Vector") -> "Point":
         return Point(self.x + other.x, self.y + other.y, self.z + other.z)
 
-    def subtract(self, other: "Point") -> "Vector":
+    def __sub__(self, other: "Point") -> "Vector":
         from geo_objects.primitives.vector import Vector
         return Vector(self.x - other.x, self.y - other.y, self.z - other.z)
