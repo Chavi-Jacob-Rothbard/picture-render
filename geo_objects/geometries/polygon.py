@@ -4,6 +4,7 @@ from typing import List, Tuple, Generator
 from geo_objects.geometries.geometry import Geometry
 from geo_objects.geometries.plane import Plane
 from geo_objects.primitives.point import Point
+from geo_objects.primitives.ray import Ray
 from geo_objects.primitives.vector import Vector
 
 
@@ -46,8 +47,10 @@ class Polygon(Geometry):
 
     @staticmethod
     def is_coordinate_in_polygon(coordinate_to_check: float, coordinates: List[float]) -> bool:
-        return (any(map(lambda w: w <= coordinate_to_check, coordinates)) and
+        j = (any(map(lambda w: w <= coordinate_to_check, coordinates)) and
                 any(map(lambda w: w >= coordinate_to_check, coordinates)))
+        print(j)
+        return j
 
     def is_point_in_polygon(self, point: Point) -> bool:
         x = [vertice.x for vertice in self._vertices]
@@ -57,8 +60,13 @@ class Polygon(Geometry):
                 self.is_coordinate_in_polygon(point.y, y) and
                 self.is_coordinate_in_polygon(point.z, z))
 
-
     def get_normal(self, point: Point) -> Vector:
         if not self.is_point_in_polygon(point):
             raise ValueError("The point isn't in the polygon.")
         return self._plane.get_normal(point)
+
+    def find_intersections(self, ray: Ray) -> List[Point]:
+        plane_intersections = self._plane.find_intersections(ray)
+        if not plane_intersections or not self.is_point_in_polygon(plane_intersections[0]):
+            return []
+        return plane_intersections
